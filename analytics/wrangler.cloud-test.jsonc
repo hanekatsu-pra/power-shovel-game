@@ -1,0 +1,20 @@
+{
+  "name": "power-shovel-play-analytics-test",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "account_id": "947a6d7fe02ffdf9f0e428d89edda84b",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PLAY_ORIGINS": "http://127.0.0.1:3180,http://localhost:3180"
+  },
+  "d1_databases": [
+    {
+      "binding": "PLAY_DB",
+      "database_name": "power-shovel-play-analytics",
+      "database_id": "ed923dfc-10a3-46fe-9abd-04aa2b166fff",
+      "migrations_dir": "migrations",
+      "remote": true
+    }
+  ]
+}

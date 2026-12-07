@@ -1,0 +1,19 @@
+{
+  "name": "power-shovel-play-analytics",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "account_id": "947a6d7fe02ffdf9f0e428d89edda84b",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {
+    "PLAY_ORIGINS": "https://hanekatsu-pra.github.io"
+  },
+  "d1_databases": [
+    {
+      "binding": "PLAY_DB",
+      "database_name": "power-shovel-play-production",
+      "database_id": "9bf2be51-0bd7-40c0-baa9-651e5b1bc2f8",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

@@ -93,6 +93,12 @@ export const StartScreen: React.FC<StartScreenProps> = ({ view, onStart, onOpenN
             </section>
 
             <section className="mt-7">
+              <h2 className="text-base font-black text-amber-300">■ プレイ状況の計測について</h2>
+              <p className="mt-2">ゲームの改善のため、ページ表示、180秒チャレンジの開始と終了時の記録、端末の種類、案内リンク、国内・海外の区分をCloudflareに保存します。</p>
+              <p className="mt-2">同じブラウザでのプレイを日ごとに数えるため、ブラウザにランダムな識別子を保存します。計測用データベースには、名前やメールアドレス、IPアドレスを保存しません。</p>
+            </section>
+
+            <section className="mt-7">
               <h2 className="text-base font-black text-amber-300">■ スコアについて</h2>
               <p className="mt-2">スコアやクリティカル回数は、ゲームを楽しむためのものです。</p>
               <p className="mt-2">高得点を出したからといって、建設会社からスカウトが来る機能は、今のところ実装されていません。</p>
@@ -125,7 +131,7 @@ export const StartScreen: React.FC<StartScreenProps> = ({ view, onStart, onOpenN
               <p className="mt-3">ぜひ楽しんでください。</p>
               <p className="mt-6 text-right text-xs leading-6 text-slate-400">
                 制定：2026年10月05日<br />
-                最終更新：2026年10月05日
+                最終更新：2026年12月07日
               </p>
             </section>
           </article>
