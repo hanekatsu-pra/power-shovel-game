@@ -21,7 +21,6 @@ import { GameOverModal } from './components/GameOverModal';
 import { StartScreen } from './components/StartScreen';
 import { HandDrawnIllustrationOverlay } from './components/CrayonOverlay';
 import { soundManager } from './audio/soundManager';
-import { recordChallengeFinish, recordPlayEvent } from './playAnalytics';
 import { LeverInput, ExcavatorAngles, GameStats, GameMode } from './types';
 
 const DEBUG = import.meta.env.DEV;
@@ -126,7 +125,6 @@ export default function App() {
   const dumpMonitorLastLoadedRef = useRef(0);
   const isGameOverRef = useRef(false);
   const challengeStartTimersRef = useRef<number[]>([]);
-  const analyticsChallengeIdRef = useRef<string | null>(null);
   const gameEndTimerRef = useRef<number | null>(null);
   const gameEndSequenceVersionRef = useRef(0);
 
@@ -140,14 +138,6 @@ export default function App() {
   useEffect(() => {
     isGameOverRef.current = stats.isGameOver;
   }, [stats.isGameOver]);
-
-  useEffect(() => {
-    const id = analyticsChallengeIdRef.current;
-    if (!stats.isGameOver || !id) return;
-
-    analyticsChallengeIdRef.current = null;
-    recordChallengeFinish(id, stats.ballsLoaded, stats.criticalCount);
-  }, [stats.isGameOver, stats.ballsLoaded, stats.criticalCount]);
 
   useEffect(() => {
     cameraModeRef.current = cameraMode;
@@ -186,7 +176,6 @@ export default function App() {
 
   const clearGameEndSequence = useCallback(() => {
     gameEndSequenceVersionRef.current += 1;
-    analyticsChallengeIdRef.current = null;
     if (gameEndTimerRef.current !== null) {
       window.clearTimeout(gameEndTimerRef.current);
       gameEndTimerRef.current = null;
@@ -224,7 +213,6 @@ export default function App() {
       setCountdownValue(null);
       engineStateRef.current = 'running';
       setEngineState('running');
-      analyticsChallengeIdRef.current = recordPlayEvent('challenge_start');
       challengeStartTimersRef.current = [];
     }, 5300);
   }, [clearChallengeCountdown, stats.mode]);
