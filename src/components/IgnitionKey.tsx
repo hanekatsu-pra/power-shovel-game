@@ -75,10 +75,10 @@ export const IgnitionKey: React.FC<IgnitionKeyProps> = ({
               <div className="w-5 h-7 rounded-sm bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 border border-amber-700 shadow-md flex items-center justify-center">
                 <div className="w-2 h-2 rounded-full bg-slate-800" />
               </div>
-              {/* PC01 Keychain */}
+              {/* Model keychain */}
               <div className="w-2 h-1 bg-slate-400" />
               <div className="px-1 py-0.5 rounded bg-yellow-400 text-slate-950 font-black text-[7px] tracking-tighter border border-amber-600 shadow-sm leading-none whitespace-nowrap">
-                PC01
+                PC-Oji
               </div>
             </div>
           </div>

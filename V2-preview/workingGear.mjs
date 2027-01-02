@@ -148,7 +148,7 @@ export function workingGear(model) {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.font = '900 88px Arial, sans-serif';
-    ctx.fillText('KOMATSU',256,51,506);
+    ctx.fillText('OJISAN',256,51,506);
     const map = new T.CanvasTexture(canvas);
     map.colorSpace = T.SRGBColorSpace;
     const decal = new T.MeshBasicMaterial({map, transparent:true, depthWrite:false});

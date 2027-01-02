@@ -212,8 +212,7 @@ function paintDetails() {
   c.fillStyle='#255a62'; c.beginPath();c.arc(124,896,119,0,Math.PI*2);c.fill();
   oval(124,896,107,107,'#255a62',0,'#fce1a3');
   c.font='900 119px '+font;c.fillStyle='#fff5d2';c.fillText('2F',124,907);
-  // The clock face is a decorative shop drawing. Nothing here reads or
-  // changes the game's challenge timer.
+  // Keep the dial in the static artwork. Hands use a small separate texture.
   const brass='#d8a04f', green='#234d53';
   oval(392,896,117,117,green,0,'#473a2c');
   oval(392,896,108,108,brass,0,'#fce6af');
@@ -223,10 +222,6 @@ function paintDetails() {
     const n=i%5===0?14:5;
     stroke(392+88*x,896+88*y,-x*n,-y*n,green,i%5===0?6:2);
   }
-  stroke(392,896,-41,-27,green,11);
-  stroke(392,896,57,-34,green,8);
-  stroke(392,896,10,65,'#b64c32',3);
-  oval(392,896,8,8,brass);
   const sky=c.createLinearGradient(0,769,0,1023);
   sky.addColorStop(0,'#80c4e7'); sky.addColorStop(.52,'#b5e2f4'); sky.addColorStop(1,'#f4f5dc');
   c.fillStyle=sky;c.fillRect(524,766,1524,258);
@@ -420,9 +415,47 @@ function skylight({ structure:s,art }: Layers) {
       s.beam(l,r,.07,.055,0x7da0ae);
     }
   }
-  const arch=wall(WEST,END,WEST,-END);
-  arch.panel(art,END-.78,END+.78,CEILING-.45,CEILING+1.11,.18,
-             0xffffff,tile(268,772,248,248));
+}
+
+function mallClock(level: T.Group, atlas: HTMLCanvasElement) {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 248;
+  const ctx = canvas.getContext('2d')!;
+  const map = new T.CanvasTexture(canvas);
+  map.colorSpace = T.SRGBColorSpace;
+  const face = new Drawing();
+  wall(WEST,END,WEST,-END).panel(face,END-.78,END+.78,CEILING-.45,CEILING+1.11,.18,
+    0xffffff,[0,0,1,1]);
+  face.add(level,'Atrium • local clock',{map,alphaTest:.42});
+  let lastSecond = -1;
+  function hand(turns: number, length: number, width: number, color = '#234d53') {
+    const angle = turns * Math.PI * 2;
+    ctx.beginPath();
+    ctx.moveTo(124,124);
+    ctx.lineTo(124 + length * Math.sin(angle),124 - length * Math.cos(angle));
+    ctx.lineWidth = width;
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = color;
+    ctx.stroke();
+  }
+  return () => {
+    // Read wall time on the first visible frame after a pause, never game time.
+    const second = Math.floor(Date.now() / 1000);
+    if (second === lastSecond) return;
+    lastSecond = second;
+    const now = new Date(second * 1000);
+    const minutes = now.getMinutes() + now.getSeconds() / 60;
+    ctx.clearRect(0,0,248,248);
+    ctx.drawImage(atlas,268,772,248,248,0,0,248,248);
+    hand((now.getHours() % 12 + minutes / 60) / 12,49,11);
+    hand(minutes / 60,67,8);
+    hand(now.getSeconds() / 60,72,4,'#b64c32');
+    ctx.beginPath();
+    ctx.arc(124,124,8,0,2*Math.PI);
+    ctx.fillStyle = '#d8a04f';
+    ctx.fill();
+    map.needsUpdate = true;
+  };
 }
 
 // The first and last few treads run flat under the comb plates. Both lanes
@@ -760,6 +793,7 @@ export function mall(background: T.Group, storefront: T.Texture) {
   structure.add(level,'Atrium • timber, rails and soffits');
   windows.add(level,'Atrium • illustrated windows',{ map:storefront });
   art.add(level,'Atrium • signs, gardens and sky',{ map:details ??= paintDetails(),alphaTest:.42 });
+  const updateClock = mallClock(level, details.image);
   const glazing = {transparent:true,depthWrite:false};
   glass.add(level,'Atrium • glass',{...glazing,opacity:.32}).renderOrder=-.6;
   reflection.add(level,'Atrium • highlights',{...glazing,opacity:.38}).renderOrder=-.5;
@@ -797,7 +831,10 @@ export function mall(background: T.Group, storefront: T.Texture) {
     },
     prepare(camera: T.Camera) {
       level.visible=canSeeGallery(camera);
-      if (level.visible) shoppers.update();
+      if (level.visible) {
+        updateClock();
+        shoppers.update();
+      }
       vp.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);
       stairs.visible=frustum.setFromProjectionMatrix(vp).intersectsBox(stairBounds);
       if(stairs.visible) {

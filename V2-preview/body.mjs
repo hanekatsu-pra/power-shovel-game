@@ -170,7 +170,7 @@ export function body(parent) {
     ctx.fillStyle='#152476';
     ctx.textAlign='center';
     ctx.font='1000 129px Arial Black, Arial';
-    ctx.fillText('KOMATSU',384,121,756);
+    ctx.fillText('OJISAN',384,121,756);
   });
   label(brand,.463,.091,0,.333,-.892,Math.PI);
   rod(trim,[.265,.332,-.882],[.265,.332,-.896],.032);
@@ -183,13 +183,12 @@ export function body(parent) {
     ctx.transform(1,.32,0,1,0,-95);
     for(const y of [102,183]) ctx.fillRect(0,y,384,17);
     ctx.resetTransform();
-    ctx.font='bold 74px Arial';
-    ctx.fillText('PC',174,290);
+    ctx.textAlign='center';
+    ctx.font='bold 84px Arial';
+    ctx.fillText('PC-',192,279);
     ctx.fillStyle='white';
-    ctx.font='1000 160px Arial Black, Arial';
-    ctx.fillText('01',48,422);
-    ctx.font='bold 76px Arial';
-    ctx.fillText('E',246,424);
+    ctx.font='1000 158px Arial Black, Arial';
+    ctx.fillText('Oji',192,416,352);
   });
   const electric = decal(380,61,ctx=>{
     ctx.fillStyle='#152476';
